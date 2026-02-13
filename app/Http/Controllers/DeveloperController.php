@@ -3,9 +3,17 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Services\DeveloperService;
 
 class DeveloperController extends Controller
 {
+    private DeveloperService $developerService;
+
+    public function __construct(DeveloperService $developerService)
+    {
+        $this->developerService = $developerService;
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -19,7 +27,7 @@ class DeveloperController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        return $this->developerService->store($request);
     }
 
     /**

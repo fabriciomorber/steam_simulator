@@ -3,9 +3,17 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Services\GameService;
 
 class GameController extends Controller
 {
+    private GameService $gameService;
+
+    public function __construct(GameService $gameService)
+    {
+        $this->gameService = $gameService;
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -19,7 +27,7 @@ class GameController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        return $this->gameService->store($request);
     }
 
     /**

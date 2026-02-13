@@ -3,9 +3,17 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Services\PublisherService;
 
 class PublisherController extends Controller
 {
+    private PublisherService $publisherService;
+
+    public function __construct(PublisherService $publisherService)
+    {
+        $this->publisherService = $publisherService;
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -19,7 +27,7 @@ class PublisherController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        return $this->publisherService->store($request);
     }
 
     /**

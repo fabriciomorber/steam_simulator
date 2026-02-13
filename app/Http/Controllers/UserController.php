@@ -3,9 +3,17 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Services\UserService;
 
 class UserController extends Controller
 {
+    private UserService $userService;
+
+    public function __construct(UserService $userService)
+    {
+        $this->userService = $userService;
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -19,7 +27,7 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        return $this->userService->store($request);
     }
 
     /**
